@@ -1,0 +1,57 @@
+spring:
+  application:
+    name: demo_videodna
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:demo_videodna}?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:root}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQLDialect
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+
+server:
+  port: 8080
+
+video-ai:
+  aliyun:
+    enabled: ${ALIYUN_ENABLED:false}
+    access-key-id: ${ALIYUN_ACCESS_KEY_ID:}
+    access-key-secret: ${ALIYUN_ACCESS_KEY_SECRET:}
+    region-id: ${ALIYUN_REGION_ID:cn-beijing}
+    provider-name: ALIYUN
+    callback-token: ${VIDEO_AI_CALLBACK_TOKEN:change-me}
+    dna:
+      domain: ${ALIYUN_DNA_DOMAIN:mts.cn-beijing.aliyuncs.com}
+      version: ${ALIYUN_DNA_VERSION:2014-06-18}
+      action: ${ALIYUN_DNA_ACTION:SubmitFpShotJob}
+      types: ${ALIYUN_DNA_TYPES:}
+      config: ${ALIYUN_DNA_CONFIG:}
+    tag:
+      domain: ${ALIYUN_TAG_DOMAIN:}
+      version: ${ALIYUN_TAG_VERSION:}
+      action: ${ALIYUN_TAG_ACTION:}
+      types: ${ALIYUN_TAG_TYPES:}
+      config: ${ALIYUN_TAG_CONFIG:}
+  volc:
+    enabled: ${VOLC_ENABLED:false}
+    provider-name: VOLCENGINE
+    callback-token: ${VIDEO_AI_CALLBACK_TOKEN:change-me}
+    access-key: ${VOLC_ACCESS_KEY:}
+    secret-key: ${VOLC_SECRET_KEY:}
+    host: ${VOLC_HOST:https://vod.volcengineapi.com}
+    version: ${VOLC_VERSION:2025-01-01}
+    task-type: ${VOLC_TASK_TYPE:Vision}
+    prompt: ${VOLC_PROMPT:请总结视频内容，并输出主题、场景、人物、动作、情绪和建议标签。}
+    doubao-vision-endpoint: ${VOLC_DOUBAO_VISION_ENDPOINT:}
+    doubao-text-endpoint: ${VOLC_DOUBAO_TEXT_ENDPOINT:}
+    asr-app-id: ${VOLC_ASR_APP_ID:}
+    asr-app-type: ${VOLC_ASR_APP_TYPE:volc.bigasr.sauc.duration}
